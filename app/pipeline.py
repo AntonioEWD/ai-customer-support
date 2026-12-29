@@ -41,7 +41,9 @@ def process(gmail: Gmail, message_id: str) -> tuple[str, dict]:
         return "skipped", {"reason": reason}
 
     sender = parseaddr(headers.get("from", ""))[1]
-    ticket_id = db.upsert_ticket(message["threadId"], sender, headers.get("subject", ""))
+    ticket_id = db.upsert_ticket(
+        message["threadId"], sender, headers.get("subject", "")
+    )
     db.save_message(ticket_id, message_id, "in", sender, get_body(message))
 
     sent = gmail.send_reply(message, ACKNOWLEDGEMENT)

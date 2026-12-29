@@ -55,7 +55,10 @@ def upsert_ticket(gmail_thread_id: str, customer_email: str, subject: str) -> in
 
 
 def update_ticket(
-    ticket_id: int, status: str, category: str | None = None, proposed_action: str | None = None
+    ticket_id: int,
+    status: str,
+    category: str | None = None,
+    proposed_action: str | None = None,
 ) -> None:
     with connect() as conn:
         conn.execute(
@@ -85,7 +88,9 @@ def save_message(
 
 def list_sections() -> list[str]:
     with connect() as conn:
-        rows = conn.execute("select distinct section from knowledge_base order by section").fetchall()
+        rows = conn.execute(
+            "select distinct section from knowledge_base order by section"
+        ).fetchall()
         return [row["section"] for row in rows]
 
 
